@@ -19,6 +19,8 @@ npx playwright install chromium
 npm test
 ```
 
+如已安装 Edge，可跳过浏览器下载，并在当前 PowerShell 会话设置 `$env:PLAYWRIGHT_CHANNEL='msedge'` 后运行 `npm test`。也可设置为 `chrome` 使用本机 Chrome。
+
 测试需要至少一个本地提交。先提交页面与测试文件，再运行测试。截图和版本清单写入 `projects/demo/screenshots/<Commit SHA>/`。需要单独预览时运行 `npm start`，在浏览器打开 `http://127.0.0.1:4173`。
 
 ## 下一次交付
