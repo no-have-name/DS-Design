@@ -1,0 +1,11 @@
+{
+  "taskId": "DS-001",
+  "commit": "1dc281e36ae238019d82c1b0b1bfcb20a0b530d0",
+  "project": "mobile",
+  "viewport": {
+    "width": 390,
+    "height": 664
+  },
+  "screenshot": "mobile.png",
+  "browser": "159.0.4402.78"
+}
