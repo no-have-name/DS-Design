@@ -2,16 +2,14 @@
   "name": "ds-design",
   "version": "1.0.0",
   "description": "多智能体设计协作验证",
-  "main": "index.js",
   "scripts": {
     "test": "playwright test",
     "start": "node scripts/serve.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "LicenseRef-MITNC-1.0",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.1"
-  }
+  },
+  "private": true
 }
