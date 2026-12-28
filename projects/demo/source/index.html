@@ -3,17 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="山间档案：一本关于山地步道、季节变化与自然观察的数字档案。">
   <title>山间档案 · 设计协作示例</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header"><a class="brand" href="#top"><span class="mark" aria-hidden="true">山</span> 山间档案</a><a class="nav" href="#collection">探索档案 <span aria-hidden="true">↗</span></a></header>
-  <main id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="header">
+    <a class="brand" href="#top" aria-label="山间档案首页">
+      <span class="mark" aria-hidden="true">山</span>
+      <span class="brand-name">山间档案</span>
+    </a>
+    <nav class="header-nav" aria-label="页面导航">
+      <span class="header-meta" aria-hidden="true">VOL. 01</span>
+      <a class="nav" href="#collection">探索档案 <span class="nav-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top" class="page-main">
     <section class="hero" aria-labelledby="title">
-      <div class="intro"><p class="eyebrow">FIELD NOTES / 001</p><h1 id="title">记录山野的<br>每一次呼吸</h1><p class="description">一本关于山地步道、季节变化与自然观察的数字档案。</p><a class="button" href="#collection">浏览精选档案 <span aria-hidden="true">↓</span></a></div>
-      <div class="landscape" role="img" aria-label="层叠山峰与日出构成的山地插画"><div class="sun"></div><div class="ridge ridge-back"></div><div class="ridge ridge-mid"></div><div class="ridge ridge-front"></div><span class="map-label">北纬 30° · 山地观察</span></div>
+      <div class="intro">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>FIELD NOTES / 001</p>
+        <h1 id="title">记录山野的<br>每一次呼吸</h1>
+        <p class="description">一本关于山地步道、<span class="keep">季节变化与自然观察的数字档案</span>。</p>
+        <div class="actions">
+          <a class="button" href="#collection">浏览精选档案 <span aria-hidden="true">↓</span></a>
+          <p class="action-note">3 篇近期观察<br><span>按季节持续归档</span></p>
+        </div>
+        <dl class="field-meta" aria-label="档案概览">
+          <div class="field-meta-item">
+            <dt>观测纬度</dt>
+            <dd>30°N</dd>
+          </div>
+          <div class="field-meta-item">
+            <dt>记录方式</dt>
+            <dd>徒步物候</dd>
+          </div>
+          <div class="field-meta-item">
+            <dt>归档周期</dt>
+            <dd>四季</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="landscape-figure">
+        <div class="landscape">
+          <svg class="landscape-svg" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e3eadb"/>
+                <stop offset="52%" stop-color="#f1e7c9"/>
+                <stop offset="100%" stop-color="#f6dcab"/>
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f3bd61" stop-opacity="0.5"/>
+                <stop offset="55%" stop-color="#f3bd61" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#f3bd61" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbf6e8" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#fbf6e8" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="#fbf6e8" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a4c0aa"/>
+                <stop offset="100%" stop-color="#8cab96"/>
+              </linearGradient>
+              <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6d947c"/>
+                <stop offset="100%" stop-color="#527a65"/>
+              </linearGradient>
+              <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#406b57"/>
+                <stop offset="100%" stop-color="#2f5544"/>
+              </linearGradient>
+              <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#284d3e"/>
+                <stop offset="100%" stop-color="#1d372c"/>
+              </linearGradient>
+
+              <path id="shapeFar" d="M0 300 C 40 278 70 236 112 214 C 144 198 176 224 210 238 C 252 254 290 172 340 144 C 384 120 426 206 468 224 C 506 240 534 184 566 176 C 582 172 592 182 600 188 L600 560 L0 560 Z"/>
+              <path id="shapeMid" d="M0 356 C 44 330 88 282 138 270 C 184 260 222 316 270 304 C 322 290 366 232 418 238 C 466 244 502 296 548 288 C 572 284 588 274 600 270 L600 560 L0 560 Z"/>
+              <path id="shapeNear" d="M0 410 C 56 372 104 336 162 340 C 214 344 254 392 310 380 C 372 366 424 308 484 314 C 534 320 568 352 600 344 L600 560 L0 560 Z"/>
+              <clipPath id="clipMid"><use href="#shapeMid"/></clipPath>
+              <clipPath id="clipNear"><use href="#shapeNear"/></clipPath>
+            </defs>
+
+            <rect width="600" height="560" fill="url(#sky)"/>
+            <path d="M60 0V560 M120 0V560 M180 0V560 M240 0V560 M300 0V560 M360 0V560 M420 0V560 M480 0V560 M540 0V560 M0 60H600 M0 120H600 M0 180H600 M0 240H600 M0 300H600 M0 360H600 M0 420H600 M0 480H600" stroke="#4f6f5c" stroke-opacity="0.09" stroke-width="1"/>
+            <g stroke="#3f5f4d" stroke-opacity="0.32" stroke-width="1.2">
+              <path d="M172 88h16 M180 80v16"/>
+              <path d="M512 128h16 M520 120v16"/>
+              <path d="M88 236h16 M96 228v16"/>
+            </g>
+
+            <circle cx="438" cy="110" r="138" fill="url(#sunGlow)"/>
+            <circle cx="438" cy="110" r="66" fill="none" stroke="#efb355" stroke-opacity="0.35" stroke-width="1"/>
+            <circle cx="438" cy="110" r="50" fill="#f0b354"/>
+
+            <use href="#shapeFar" fill="url(#ridgeFar)"/>
+            <rect x="0" y="210" width="600" height="110" fill="url(#mist)"/>
+
+            <use href="#shapeMid" fill="url(#ridgeMid)"/>
+            <g clip-path="url(#clipMid)" fill="none" stroke="#e9efe4" stroke-opacity="0.2" stroke-width="1.2">
+              <path d="M-10 380 C 40 354 90 306 138 294 C 184 284 222 340 270 328 C 322 314 366 256 418 262 C 466 268 502 320 548 312 C 572 308 588 298 610 292"/>
+              <path d="M-10 406 C 40 380 90 332 138 320 C 184 310 222 366 270 354 C 322 340 366 282 418 288 C 466 294 502 346 548 338 C 572 334 588 324 610 318"/>
+            </g>
+            <rect x="0" y="310" width="600" height="92" fill="url(#mist)" opacity="0.75"/>
+
+            <use href="#shapeNear" fill="url(#ridgeNear)"/>
+            <g clip-path="url(#clipNear)" fill="none" stroke="#e9efe4" stroke-opacity="0.16" stroke-width="1.2">
+              <path d="M-10 432 C 50 394 104 358 162 362 C 214 366 254 414 310 402 C 372 388 424 330 484 336 C 534 342 568 374 610 366"/>
+            </g>
+
+            <path d="M0 466 C 60 444 120 418 186 424 C 250 430 302 462 368 452 C 434 442 492 406 548 412 C 572 414 588 420 600 424 L600 560 L0 560 Z" fill="url(#ridgeFront)"/>
+          </svg>
+          <figcaption class="map-caption">
+            <span>北纬 30° · 山地观察</span>
+            <span class="map-elevation">海拔 1,240 m</span>
+          </figcaption>
+        </div>
+        <p class="figure-note"><span>FIG. 01 — 山脊层叠与晨间日照</span><span>观测点 · 东坡步道</span></p>
+      </figure>
     </section>
-    <section id="collection" class="collection"><p class="eyebrow">COLLECTION</p><h2>精选档案</h2><p>01 / 山地步道观察记录</p></section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">COLLECTION</p>
+          <h2 id="collection-title">精选档案</h2>
+        </div>
+        <p class="section-note">按观察编号归档 · 春夏秋三季记录</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <rect width="320" height="120" fill="#e6ede4"/>
+              <path d="M0 74 C 36 58 62 34 98 32 C 130 30 154 58 192 52 C 232 46 262 24 320 38 L320 120 L0 120 Z" fill="#9db9a6"/>
+              <rect x="0" y="54" width="320" height="28" fill="#f6f5ee" opacity="0.55"/>
+              <path d="M0 94 C 48 78 88 58 132 62 C 178 66 216 88 264 76 C 288 70 306 68 320 70 L320 120 L0 120 Z" fill="#4c7762"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-no">NO. 001</span>
+              <span class="tag">春 · 3月</span>
+            </div>
+            <h3>冷杉林线的晨雾</h3>
+            <p>清晨越过林线，雾沿山谷缓慢抬升，冷杉针叶上挂满细小水珠。</p>
+            <dl class="card-meta">
+              <div><dt>海拔</dt><dd>2,460 m</dd></div>
+              <div><dt>步程</dt><dd>8.4 km</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <rect width="320" height="120" fill="#e3ece5"/>
+              <path d="M178 96 L186 96 L196 120 L134 120 Z" fill="#c7dcd1"/>
+              <path d="M0 20 C 50 46 110 76 178 96 L134 120 L0 120 Z" fill="#6d947c"/>
+              <path d="M320 14 C 268 44 224 72 186 96 L196 120 L320 120 Z" fill="#527a65"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-no">NO. 002</span>
+              <span class="tag">夏 · 6月</span>
+            </div>
+            <h3>溪谷碎石与蕨类</h3>
+            <p>融雪汇成浅溪，背阴石壁上蕨类舒展，记录水位与湿度的细微变化。</p>
+            <dl class="card-meta">
+              <div><dt>海拔</dt><dd>1,180 m</dd></div>
+              <div><dt>步程</dt><dd>5.2 km</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <rect width="320" height="120" fill="#f1e6cb"/>
+              <circle cx="228" cy="42" r="20" fill="#eeb054"/>
+              <path d="M0 86 C 50 74 96 42 150 48 C 204 54 248 78 320 58 L320 120 L0 120 Z" fill="#557d67"/>
+              <path d="M0 104 C 64 88 124 76 184 84 C 236 91 276 96 320 90 L320 120 L0 120 Z" fill="#2c5443"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-no">NO. 003</span>
+              <span class="tag">秋 · 10月</span>
+            </div>
+            <h3>山脊北坡的日照</h3>
+            <p>秋分后白昼渐短，斜阳在山脊停留的时间比盛夏提前了近一刻钟。</p>
+            <dl class="card-meta">
+              <div><dt>海拔</dt><dd>1,860 m</dd></div>
+              <div><dt>步程</dt><dd>6.7 km</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>山间档案 · 自然观察数字档案</span>
+      <span>北纬 30° · 持续观测中</span>
+    </div>
+  </footer>
 </body>
 </html>

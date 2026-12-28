@@ -1,1 +1,620 @@
-:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#20332d;background:#f5f3ec;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0}.header,main{max-width:1440px;margin:auto}.header{display:flex;align-items:center;justify-content:space-between;padding:24px 6%;border-bottom:1px solid #d7d9cb}.brand,.nav,.button{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:20px}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#284a3d;color:#fff;font-size:18px}.nav{font-size:15px;font-weight:600}.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center;padding:64px 6% 76px}.eyebrow{font-size:12px;letter-spacing:.17em;font-weight:700;color:#496858}.intro h1{font-size:clamp(42px,5.5vw,84px);line-height:1.12;letter-spacing:-.055em;margin:22px 0}.description{font-size:clamp(16px,1.5vw,21px);line-height:1.75;color:#42574d;max-width:29em}.button{display:inline-flex;gap:24px;align-items:center;background:#284a3d;color:white;padding:15px 21px;border-radius:6px;font-weight:650;margin-top:18px}.landscape{position:relative;overflow:hidden;min-height:400px;aspect-ratio:1.15;background:linear-gradient(#d8e4d5,#e9d9ad);border-radius:120px 10px 10px 10px}.sun{position:absolute;top:15%;right:18%;width:20%;aspect-ratio:1;border-radius:50%;background:#f5bb62}.ridge{position:absolute;inset:0}.ridge-back{background:#88a995;clip-path:polygon(0 56%,18% 33%,32% 48%,56% 22%,76% 44%,90% 30%,100% 42%,100% 100%,0 100%)}.ridge-mid{background:#527864;clip-path:polygon(0 67%,22% 46%,42% 62%,68% 39%,88% 54%,100% 49%,100% 100%,0 100%)}.ridge-front{background:#284a3d;clip-path:polygon(0 72%,17% 61%,40% 75%,61% 56%,80% 67%,100% 59%,100% 100%,0 100%)}.map-label{position:absolute;bottom:20px;left:22px;color:#fff;font-size:12px;letter-spacing:.1em}.collection{padding:32px 6% 64px;border-top:1px solid #d7d9cb}.collection h2{font-size:32px;margin:8px 0}.collection p{line-height:1.6}a:focus-visible{outline:3px solid #a45018;outline-offset:4px}@media(max-width:760px){.header{padding:16px 5%}.hero{grid-template-columns:1fr;padding:32px 5% 40px;gap:28px}.intro h1{font-size:clamp(40px,11vw,64px)}.landscape{min-height:0;aspect-ratio:1.35;border-top-left-radius:70px}.collection{padding:24px 5% 48px}}
+/* ============================================================
+   山间档案 · DS-001 设计方案（Kimi）
+   主题：田野测绘档案（Field Survey Archive）
+   原则：纸感底色、松林墨绿、暖阳琥珀；CJK 字距舒展；证据化对比度
+   ============================================================ */
+
+:root {
+  --paper: #f5f3ec;
+  --surface: #fbfaf6;
+  --ink: #1f332b;
+  --ink-secondary: #3e5349;
+  --ink-label: #355343;
+  --pine: #234338;
+  --pine-hover: #1b362c;
+  --pine-soft: #e5ebe2;
+  --border: #d6d9cd;
+  --focus: #9a4312;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  background: var(--pine);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* ---------- 顶部导航 ---------- */
+
+.header,
+.page-main,
+.footer-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 5vw, 64px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50% 50% 50% 10px;
+  background: var(--pine);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-label);
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.nav:hover {
+  background: var(--pine-soft);
+}
+
+.nav-arrow {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+/* ---------- 首屏 Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 64px) clamp(56px, 6vw, 88px);
+}
+
+.intro {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  color: var(--ink-label);
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--pine);
+}
+
+.intro h1 {
+  margin: 24px 0 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 4.9vw, 70px);
+  font-weight: 700;
+  line-height: 1.24;
+  /* 修正基线 -.055em 导致的中文笔画粘连，采用舒展的 CJK 字距 */
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.description {
+  margin: 0;
+  max-width: 26em;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 20px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 48px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  background: var(--pine);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background: var(--pine-hover);
+  transform: translateY(-1px);
+}
+
+.action-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.action-note span {
+  font-size: 12px;
+  color: var(--ink-label);
+}
+
+.field-meta {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+  margin: 40px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.field-meta-item dt {
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-label);
+}
+
+.field-meta-item dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- 山地测绘插画 ---------- */
+
+.landscape-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.landscape {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.08;
+  background: linear-gradient(#e3eadb, #f6dcab);
+  border-radius: 112px 12px 12px 12px;
+  border: 1px solid rgba(35, 67, 56, 0.08);
+}
+
+.landscape-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-caption {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(29, 55, 44, 0.92);
+  color: #e8ede6;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.map-elevation {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.figure-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-label);
+}
+
+/* ---------- 精选档案 Collection ---------- */
+
+.collection {
+  padding: 48px clamp(20px, 5vw, 64px) 80px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 24px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.collection h2 {
+  margin: 12px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+}
+
+.section-note {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px 28px 4px 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: #b8c2b2;
+  box-shadow: 0 8px 24px rgba(31, 51, 43, 0.06);
+}
+
+.card-visual {
+  border-bottom: 1px solid var(--border);
+  background: #e6ede4;
+}
+
+.card-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 3;
+}
+
+.card-body {
+  padding: 22px 22px 20px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-label);
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pine-soft);
+  color: #234338;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.card h3 {
+  margin: 14px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+.card-meta {
+  display: flex;
+  gap: 24px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.card-meta dt {
+  font-size: 12px;
+  color: var(--ink-label);
+}
+
+.card-meta dd {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- 页脚 ---------- */
+
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px clamp(20px, 5vw, 64px) 28px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-label);
+}
+
+/* ---------- 响应式：平板与手机 ---------- */
+
+@media (max-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding: 12px 5%;
+  }
+
+  .header-meta {
+    display: none;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .nav {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 32px 5% 48px;
+  }
+
+  .intro h1 {
+    margin: 20px 0 18px;
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.26;
+    letter-spacing: 0.04em;
+  }
+
+  .description {
+    max-width: 22em;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .actions {
+    margin-top: 26px;
+    gap: 14px 18px;
+  }
+
+  .button {
+    min-height: 48px;
+    padding: 13px 20px;
+  }
+
+  .action-note br {
+    display: none;
+  }
+
+  .action-note span::before {
+    content: " · ";
+  }
+
+  .field-meta {
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 30px;
+    padding-top: 18px;
+  }
+
+  .field-meta-item dd {
+    font-size: 18px;
+  }
+
+  .landscape {
+    aspect-ratio: 1.18;
+    border-radius: 72px 10px 10px 10px;
+  }
+
+  .map-caption {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .figure-note {
+    font-size: 10px;
+  }
+
+  .collection {
+    padding: 32px 5% 48px;
+    scroll-margin-top: 16px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-note {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .figure-note {
+    font-size: 11px;
+  }
+
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .footer-inner {
+    padding: 20px 5% 24px;
+  }
+}
+
+/* ---------- 无障碍：减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .nav,
+  .button,
+  .card {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
