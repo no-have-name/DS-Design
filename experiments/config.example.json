@@ -1,0 +1,15 @@
+{
+  "runId": "ds-baseline-example",
+  "group": "baseline",
+  "model": "deepseek-chat",
+  "apiBase": "https://api.deepseek.com",
+  "briefFile": "G:/workbuddy/path/to/brief.md",
+  "skillDir": null,
+  "maxGenerations": 3,
+  "temperature": 0.7,
+  "maxTokens": 16000,
+  "jsonMode": true,
+  "vision": false,
+  "browserChannel": "msedge",
+  "outDir": "G:/workbuddy/runs/ds-baseline-example"
+}
